@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — AutoElite</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="icon-masini.png">
+</head>
+<body>
+
+<nav class="navigatie" id="navigatie">
+  <div class="nav-container">
+    <a href="index.html" class="logo"><span class="logo-icon">◈</span><span class="logo-text">AUTO<strong>ELITE</strong></span></a>
+    <ul class="nav-meniu" id="navMeniu">
+      <li><a href="index.html" data-pagina="index">Acasă</a></li>
+      <li><a href="catalog.html" data-pagina="catalog">Catalog</a></li>
+      <li><a href="inchiriere.html" data-pagina="inchiriere">Închiriere</a></li>
+      <li><a href="vanzare.html" data-pagina="vanzare">Vânzare</a></li>
+      <li><a href="despre.html" data-pagina="despre">Despre noi</a></li>
+      <li><a href="contact.html" data-pagina="contact">Contact</a></li>
+    </ul>
+    <div class="nav-actiuni">
+      <a href="cos.html" class="btn-cos" aria-label="Coș">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cos-numar" id="cosNumar">0</span>
+      </a>
+      <button class="btn-hamburger" id="btnHamburger" aria-label="Meniu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero-mic">
+  <div class="container">
+    <p class="sectiune-eticheta">Suntem alături</p>
+    <h1>Contactează-ne</h1>
+  </div>
+</div>
+
+<div class="container">
+  <div class="contact-layout">
+    <div class="contact-info">
+      <h2>Vorbim?</h2>
+      <p>Echipa noastră este disponibilă 24/7 pentru orice întrebare sau asistență de care ai nevoie.</p>
+      <div class="contact-detalii">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><strong>Sediu Central</strong><p>Str. Victoriei 45, București, 010071</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><strong>Telefon</strong><p>+40 21 300 4000</p><p>+40 720 000 000 (urgențe)</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div><strong>Email</strong><p>contact@autoelite.ro</p><p>rezervari@autoelite.ro</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div><strong>Program</strong><p>Luni–Vineri: 08:00 – 20:00</p><p>Sâmbătă–Duminică: 09:00 – 18:00</p></div>
+        </div>
+      </div>
+      <div class="contact-orase">
+        <h3>Locații</h3>
+        <div class="oras-tags">
+          <span class="tag-oras">București</span><span class="tag-oras">Cluj-Napoca</span>
+          <span class="tag-oras">Timișoara</span><span class="tag-oras">Iași</span>
+          <span class="tag-oras">Constanța</span><span class="tag-oras">Brașov</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap">
+      <h2>Trimite un Mesaj</h2>
+      <form class="form-rezervare" onsubmit="trimiteContact(event)">
+        <div class="form-rand">
+          <div class="form-grup"><label>Prenume</label><input type="text" id="cntPrenume" placeholder="Ion" required /></div>
+          <div class="form-grup"><label>Nume</label><input type="text" id="cntNume" placeholder="Popescu" required /></div>
+        </div>
+        <div class="form-grup"><label>Email</label><input type="email" id="cntEmail" placeholder="ion@email.ro" required /></div>
+        <div class="form-grup">
+          <label>Subiect</label>
+          <select id="cntSubiect">
+            <option>Rezervare vehicul</option><option>Întrebare despre un vehicul</option>
+            <option>Reclamație</option><option>Parteneriat</option><option>Altele</option>
+          </select>
+        </div>
+        <div class="form-grup"><label>Mesaj</label><textarea id="cntMesaj" rows="5" placeholder="Cum te putem ajuta?" required></textarea></div>
+        <button type="submit" class="btn-primar btn-full">Trimite Mesajul</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a class="logo" href="index.html"><span class="logo-icon">◈</span><span class="logo-text">AUTO<strong>ELITE</strong></span></a><p>Redefinind experiența auto premium în România din 2009.</p></div>
+      <div class="footer-coloana"><h4>Servicii</h4><ul><li><a href="inchiriere.html">Închiriere auto</a></li><li><a href="vanzare.html">Vânzare auto</a></li><li><a href="catalog.html">Catalog complet</a></li></ul></div>
+      <div class="footer-coloana"><h4>Companie</h4><ul><li><a href="despre.html">Despre noi</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-coloana"><h4>Legal</h4><ul><li><a href="#">Termeni & Condiții</a></li><li><a href="#">GDPR</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 AutoElite SRL. Toate drepturile rezervate.</p></div>
+  </div>
+</footer>
+
+<div class="modal-overlay ascuns" id="modalOverlay">
+  <div class="modal-box"><button class="modal-inchide" onclick="inchideModal()">✕</button><div class="modal-continut" id="modalContinut"></div></div>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+<script src="script.js"></script>
+</body>
+</html>

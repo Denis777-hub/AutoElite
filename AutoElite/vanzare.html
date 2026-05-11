@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vânzare — AutoElite</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="icon-masini.png">
+</head>
+<body>
+
+<nav class="navigatie" id="navigatie">
+  <div class="nav-container">
+    <a href="index.html" class="logo"><span class="logo-icon">◈</span><span class="logo-text">AUTO<strong>ELITE</strong></span></a>
+    <ul class="nav-meniu" id="navMeniu">
+      <li><a href="index.html" data-pagina="index">Acasă</a></li>
+      <li><a href="catalog.html" data-pagina="catalog">Catalog</a></li>
+      <li><a href="inchiriere.html" data-pagina="inchiriere">Închiriere</a></li>
+      <li><a href="vanzare.html" data-pagina="vanzare">Vânzare</a></li>
+      <li><a href="despre.html" data-pagina="despre">Despre noi</a></li>
+      <li><a href="contact.html" data-pagina="contact">Contact</a></li>
+    </ul>
+    <div class="nav-actiuni">
+      <a href="cos.html" class="btn-cos" aria-label="Coș">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cos-numar" id="cosNumar">0</span>
+      </a>
+      <button class="btn-hamburger" id="btnHamburger" aria-label="Meniu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero-mic">
+  <div class="container">
+    <p class="sectiune-eticheta">Proprietatea ta</p>
+    <h1>Vehicule de Vânzare</h1>
+  </div>
+</div>
+
+<div class="container">
+  <div class="vanzare-intro">
+    <div class="vanzare-tabs">
+      <button class="tab-btn activ" onclick="schimbaTabVanzare('cumpar', this)">Vreau să Cumpăr</button>
+      <button class="tab-btn" onclick="schimbaTabVanzare('vand', this)">Vreau să Vând</button>
+    </div>
+  </div>
+
+  <div id="tabCumpar">
+    <div class="grid-masini" id="gridVanzare"></div>
+  </div>
+
+  <div id="tabVand" class="ascuns">
+    <div class="vand-layout">
+      <div class="vand-form-wrap">
+        <h2>Vinde-ți Mașina prin AutoElite</h2>
+        <p class="vand-subtitlu">Completează formularul și îți facem o evaluare gratuită în 24h</p>
+        <form class="form-rezervare" onsubmit="trimiteOfertaVanzare(event)">
+          <div class="form-rand">
+            <div class="form-grup"><label>Marca</label><input type="text" id="vandMarca" placeholder="BMW, Audi..." required /></div>
+            <div class="form-grup"><label>Model</label><input type="text" id="vandModel" placeholder="Seria 5, A6..." required /></div>
+          </div>
+          <div class="form-rand">
+            <div class="form-grup"><label>An fabricație</label><input type="number" id="vandAn" placeholder="2020" min="2000" max="2025" required /></div>
+            <div class="form-grup"><label>Kilometraj</label><input type="number" id="vandKm" placeholder="50000" required /></div>
+          </div>
+          <div class="form-grup"><label>Preț dorit (€)</label><input type="number" id="vandPret" placeholder="25000" required /></div>
+          <div class="form-grup">
+            <label>Stare vehicul</label>
+            <select id="vandStare">
+              <option>Excelentă</option><option>Foarte bună</option>
+              <option>Bună</option><option>Necesită reparații</option>
+            </select>
+          </div>
+          <div class="form-grup"><label>Descriere & detalii suplimentare</label><textarea id="vandDescriere" rows="4" placeholder="Dotări, istoricul vehiculului..."></textarea></div>
+          <div class="form-rand">
+            <div class="form-grup"><label>Numele tău</label><input type="text" id="vandNume" placeholder="Popescu Ion" required /></div>
+            <div class="form-grup"><label>Telefon</label><input type="tel" id="vandTelefon" placeholder="+40 700 000 000" required /></div>
+          </div>
+          <button type="submit" class="btn-primar btn-full">Solicită Evaluare Gratuită</button>
+        </form>
+      </div>
+      <div class="vand-avantaje">
+        <h3>De ce să vinzi prin AutoElite?</h3>
+        <div class="avantaj-item"><div class="avantaj-icon">💰</div><h4>Preț corect</h4><p>Evaluare profesionistă și prețuri de piață actualizate</p></div>
+        <div class="avantaj-item"><div class="avantaj-icon">⚡</div><h4>Vânzare rapidă</h4><p>Rețea de 5000+ clienți activi în căutare</p></div>
+        <div class="avantaj-item"><div class="avantaj-icon">📋</div><h4>Formalități incluse</h4><p>Ne ocupăm de toată birocrația</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a class="logo" href="index.html"><span class="logo-icon">◈</span><span class="logo-text">AUTO<strong>ELITE</strong></span></a><p>Redefinind experiența auto premium în România din 2009.</p></div>
+      <div class="footer-coloana"><h4>Servicii</h4><ul><li><a href="inchiriere.html">Închiriere auto</a></li><li><a href="vanzare.html">Vânzare auto</a></li><li><a href="catalog.html">Catalog complet</a></li></ul></div>
+      <div class="footer-coloana"><h4>Companie</h4><ul><li><a href="despre.html">Despre noi</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-coloana"><h4>Legal</h4><ul><li><a href="#">Termeni & Condiții</a></li><li><a href="#">GDPR</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 AutoElite SRL. Toate drepturile rezervate.</p></div>
+  </div>
+</footer>
+
+<div class="modal-overlay ascuns" id="modalOverlay">
+  <div class="modal-box"><button class="modal-inchide" onclick="inchideModal()">✕</button><div class="modal-continut" id="modalContinut"></div></div>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const grid = document.getElementById('gridVanzare');
+  if (grid) grid.innerHTML = vehicule.filter(m => m.disponibilVanzare).map(m => creeazaCardMasina(m)).join('');
+});
+</script>
+</body>
+</html>

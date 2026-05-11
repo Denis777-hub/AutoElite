@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Închiriere — AutoElite</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="icon-masini.png">
+</head>
+<body>
+
+<nav class="navigatie" id="navigatie">
+  <div class="nav-container">
+    <a href="index.html" class="logo"><span class="logo-icon">◈</span><span class="logo-text">AUTO<strong>ELITE</strong></span></a>
+    <ul class="nav-meniu" id="navMeniu">
+      <li><a href="index.html" data-pagina="index">Acasă</a></li>
+      <li><a href="catalog.html" data-pagina="catalog">Catalog</a></li>
+      <li><a href="inchiriere.html" data-pagina="inchiriere">Închiriere</a></li>
+      <li><a href="vanzare.html" data-pagina="vanzare">Vânzare</a></li>
+      <li><a href="despre.html" data-pagina="despre">Despre noi</a></li>
+      <li><a href="contact.html" data-pagina="contact">Contact</a></li>
+    </ul>
+    <div class="nav-actiuni">
+      <a href="cos.html" class="btn-cos" aria-label="Coș">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cos-numar" id="cosNumar">0</span>
+      </a>
+      <button class="btn-hamburger" id="btnHamburger" aria-label="Meniu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero-mic">
+  <div class="container">
+    <p class="sectiune-eticheta">Flexibil & Simplu</p>
+    <h1>Închiriază Un Vehicul</h1>
+  </div>
+</div>
+
+<div class="container">
+  <div class="inchiriere-layout">
+    <div class="inchiriere-form-wrap">
+      <h2>Configurează Rezervarea</h2>
+      <form class="form-rezervare" onsubmit="trimiteRezervare(event)">
+        <div class="form-rand">
+          <div class="form-grup"><label>Prenume</label><input type="text" id="rezPrenume" placeholder="Ion" required /></div>
+          <div class="form-grup"><label>Nume</label><input type="text" id="rezNume" placeholder="Popescu" required /></div>
+        </div>
+        <div class="form-grup"><label>Email</label><input type="email" id="rezEmail" placeholder="ion@email.ro" required /></div>
+        <div class="form-grup"><label>Telefon</label><input type="tel" id="rezTelefon" placeholder="+40 700 000 000" required /></div>
+        <div class="form-rand">
+          <div class="form-grup"><label>Data Preluare</label><input type="date" id="rezDataStart" required /></div>
+          <div class="form-grup"><label>Data Returnare</label><input type="date" id="rezDataEnd" required /></div>
+        </div>
+        <div class="form-grup">
+          <label>Oraș Preluare</label>
+          <select id="rezOras">
+            <option value="">Selectează orașul</option>
+            <option>București</option><option>Cluj-Napoca</option><option>Timișoara</option>
+            <option>Iași</option><option>Constanța</option><option>Brașov</option>
+          </select>
+        </div>
+        <div class="form-grup">
+          <label>Categoria Vehiculului</label>
+          <select id="rezCategorie">
+            <option value="">Selectează categoria</option>
+            <option>SUV Premium</option><option>Sport & Supercar</option>
+            <option>Berlină Lux</option><option>Electric</option>
+          </select>
+        </div>
+        <div class="form-grup">
+          <label>Servicii Extra</label>
+          <div class="checkboxuri-extra">
+            <label class="checkbox-item"><input type="checkbox" id="extraSofer"/> Șofer inclus (+€80/zi)</label>
+            <label class="checkbox-item"><input type="checkbox" id="extraGps"/> GPS Premium (+€10/zi)</label>
+            <label class="checkbox-item"><input type="checkbox" id="extraLivrare"/> Livrare la domiciliu (+€50)</label>
+            <label class="checkbox-item"><input type="checkbox" id="extraAsigurare"/> Asigurare extinsă (+€25/zi)</label>
+          </div>
+        </div>
+        <div class="cost-estimat" id="costEstimat">
+          <div class="cost-rand"><span>Durata estimată:</span><strong id="costZile">— zile</strong></div>
+          <div class="cost-rand"><span>Preț de bază:</span><strong id="costBaza">—</strong></div>
+          <div class="cost-rand"><span>Servicii extra:</span><strong id="costExtra">€0</strong></div>
+          <div class="cost-rand cost-total"><span>Total estimat:</span><strong id="costTotal">—</strong></div>
+        </div>
+        <button type="submit" class="btn-primar btn-full">Confirmă Rezervarea</button>
+      </form>
+    </div>
+
+    <div class="inchiriere-info">
+      <div class="info-card">
+        <h3>Cum Funcționează?</h3>
+        <div class="pas-item"><div class="pas-nr">1</div><div><strong>Completează formularul</strong><p>Alege datele și preferințele tale</p></div></div>
+        <div class="pas-item"><div class="pas-nr">2</div><div><strong>Confirmare rapidă</strong><p>Te contactăm în max. 2 ore</p></div></div>
+        <div class="pas-item"><div class="pas-nr">3</div><div><strong>Preluare vehicul</strong><p>La locație sau livrare la tine</p></div></div>
+        <div class="pas-item"><div class="pas-nr">4</div><div><strong>Bucură-te de drum</strong><p>Asistență 24/7 disponibilă</p></div></div>
+      </div>
+      <div class="info-card">
+        <h3>Condiții Închiriere</h3>
+        <ul class="lista-conditii">
+          <li>✓ Vârstă minimă 21 ani</li>
+          <li>✓ Permis de conducere valid</li>
+          <li>✓ Act de identitate</li>
+          <li>✓ Card bancar pentru garanție</li>
+          <li>✓ Fără penalizări recente</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><a class="logo" href="index.html"><span class="logo-icon">◈</span><span class="logo-text">AUTO<strong>ELITE</strong></span></a><p>Redefinind experiența auto premium în România din 2009.</p></div>
+      <div class="footer-coloana"><h4>Servicii</h4><ul><li><a href="inchiriere.html">Închiriere auto</a></li><li><a href="vanzare.html">Vânzare auto</a></li><li><a href="catalog.html">Catalog complet</a></li></ul></div>
+      <div class="footer-coloana"><h4>Companie</h4><ul><li><a href="despre.html">Despre noi</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-coloana"><h4>Legal</h4><ul><li><a href="#">Termeni & Condiții</a></li><li><a href="#">GDPR</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 AutoElite SRL. Toate drepturile rezervate.</p></div>
+  </div>
+</footer>
+
+<div class="modal-overlay ascuns" id="modalOverlay">
+  <div class="modal-box"><button class="modal-inchide" onclick="inchideModal()">✕</button><div class="modal-continut" id="modalContinut"></div></div>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoElite — Închirieri & Vânzări Auto</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="icon-masini.png">
+</head>
+<body>
+
+<!-- NAVIGAȚIE -->
+<nav class="navigatie" id="navigatie">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">AUTO<strong>ELITE</strong></span>
+    </a>
+    <ul class="nav-meniu" id="navMeniu">
+      <li><a href="index.html"    data-pagina="index">Acasă</a></li>
+      <li><a href="catalog.html"  data-pagina="catalog">Catalog</a></li>
+      <li><a href="inchiriere.html" data-pagina="inchiriere">Închiriere</a></li>
+      <li><a href="vanzare.html"  data-pagina="vanzare">Vânzare</a></li>
+      <li><a href="despre.html"   data-pagina="despre">Despre noi</a></li>
+      <li><a href="contact.html"  data-pagina="contact">Contact</a></li>
+    </ul>
+    <div class="nav-actiuni">
+      <a href="cos.html" class="btn-cos" aria-label="Coș">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cos-numar" id="cosNumar">0</span>
+      </a>
+      <button class="btn-hamburger" id="btnHamburger" aria-label="Meniu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-fundal">
+    <div class="hero-gradient"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-continut">
+    <p class="hero-eticheta">Premium Auto Experience</p>
+    <h1 class="hero-titlu">Conduce<br/><em>Visul Tău</em></h1>
+    <p class="hero-subtitlu">Colecție exclusivă de vehicule premium pentru închiriere și achiziție. Experiență auto redefinită.</p>
+    <div class="hero-butoane">
+      <a href="catalog.html" class="btn-primar">Explorează Catalogul</a>
+      <a href="inchiriere.html" class="btn-secundar">Închiriază Acum</a>
+    </div>
+    <div class="hero-statistici">
+      <div class="stat-item"><span class="stat-nr">200+</span><span class="stat-label">Vehicule</span></div>
+      <div class="stat-separator"></div>
+      <div class="stat-item"><span class="stat-nr">5000+</span><span class="stat-label">Clienți</span></div>
+      <div class="stat-separator"></div>
+      <div class="stat-item"><span class="stat-nr">15</span><span class="stat-label">Ani Experiență</span></div>
+    </div>
+  </div>
+  <div class="hero-masina-wrap">
+    <div class="hero-masina-blur"></div>
+    <div class="hero-masina-card">
+      <div class="masina-highlight-badge">⭐ Top Pick</div>
+      <div class="masina-highlight-img"><img src="porsche911.png" alt="porsche911"></div>
+      <div class="masina-highlight-info">
+        <p class="mhi-model">Porsche 911 Turbo S</p>
+        <p class="mhi-pret">de la <strong>€350/zi</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORII -->
+<div class="sectiune-categorii">
+  <div class="container">
+    <div class="sectiune-header">
+      <p class="sectiune-eticheta">Ce cauți?</p>
+      <h2>Alege Categoria</h2>
+    </div>
+    <div class="grid-categorii">
+      <a href="catalog.html?cat=SUV" class="card-categorie">
+        <div class="cat-icon">🚙</div>
+        <h3>SUV Premium</h3>
+        <p>Confort și spațiu</p>
+        <span class="cat-nr">42 vehicule</span>
+      </a>
+      <a href="catalog.html?cat=Sport" class="card-categorie">
+        <div class="cat-icon">🏎️</div>
+        <h3>Sport & Supercar</h3>
+        <p>Performanță maximă</p>
+        <span class="cat-nr">28 vehicule</span>
+      </a>
+      <a href="catalog.html?cat=Berlina" class="card-categorie">
+        <div class="cat-icon">🚘</div>
+        <h3>Berlină Lux</h3>
+        <p>Eleganță urbană</p>
+        <span class="cat-nr">55 vehicule</span>
+      </a>
+      <a href="catalog.html?cat=Electric" class="card-categorie">
+        <div class="cat-icon">⚡</div>
+        <h3>Electric</h3>
+        <p>Viitorul azi</p>
+        <span class="cat-nr">19 vehicule</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- VEHICULE FEATURED -->
+<div class="sectiune-featured">
+  <div class="container">
+    <div class="sectiune-header">
+      <p class="sectiune-eticheta">Selecție Curatoriată</p>
+      <h2>Vehicule Recomandate</h2>
+      <a href="catalog.html" class="btn-link">Vezi tot catalogul →</a>
+    </div>
+    <div class="grid-masini" id="gridMasiniFeatured"></div>
+  </div>
+</div>
+
+<!-- AVANTAJE -->
+<div class="sectiune-avantaje">
+  <div class="container">
+    <div class="grid-avantaje">
+      <div class="avantaj-item"><div class="avantaj-icon">🛡️</div><h3>Asigurare Completă</h3><p>Toate vehiculele sunt pe deplin asigurate pentru liniștea ta</p></div>
+      <div class="avantaj-item"><div class="avantaj-icon">🔧</div><h3>Mentenanță 0</h3><p>Ne ocupăm de tot. Tu te concentrezi pe drum</p></div>
+      <div class="avantaj-item"><div class="avantaj-icon">📞</div><h3>Asistență 24/7</h3><p>Suport dedicat în orice moment, oriunde te-ai afla</p></div>
+      <div class="avantaj-item"><div class="avantaj-icon">🚗</div><h3>Livrare Acasă</h3><p>Aducem vehiculul direct la ușa ta, gratuit</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALE -->
+<div class="sectiune-testimoniale">
+  <div class="container">
+    <div class="sectiune-header">
+      <p class="sectiune-eticheta">Clienții Noștri</p>
+      <h2>Ce Spun Ei</h2>
+    </div>
+    <div class="grid-testimoniale">
+      <div class="card-testimonial">
+        <div class="testimonial-stele">★★★★★</div>
+        <p>„Experiență incredibilă. Porsche-ul a fost livrat la timp, impecabil. Voi reveni cu siguranță!"</p>
+        <div class="testimonial-autor"><div class="autor-avatar">AM</div><div><strong>Alexandru M.</strong><span>Cluj-Napoca</span></div></div>
+      </div>
+      <div class="card-testimonial">
+        <div class="testimonial-stele">★★★★★</div>
+        <p>„Am cumpărat un BMW Seria 5 și procesul a fost extrem de simplu și transparent. Recomand!"</p>
+        <div class="testimonial-autor"><div class="autor-avatar">IP</div><div><strong>Ioana P.</strong><span>București</span></div></div>
+      </div>
+      <div class="card-testimonial">
+        <div class="testimonial-stele">★★★★★</div>
+        <p>„Serviciu de lux la prețuri corecte. Echipa e profesionistă și mereu disponibilă."</p>
+        <div class="testimonial-autor"><div class="autor-avatar">MR</div><div><strong>Mihai R.</strong><span>Timișoara</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="sectiune-cta">
+  <div class="container">
+    <div class="cta-box">
+      <div class="cta-text">
+        <h2>Gata să Pornești la Drum?</h2>
+        <p>Rezervă astăzi și primești 10% reducere la prima închiriere</p>
+      </div>
+      <a href="inchiriere.html" class="btn-primar btn-mare">Rezervă Acum</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html"><span class="logo-icon">◈</span><span class="logo-text">AUTO<strong>ELITE</strong></span></a>
+        <p>Redefinind experiența auto premium în România din 2009.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><img width="17px" height="17px" src="facebook.png" alt="facebook"></a>
+          <a href="#" class="social-link"><img width="17px" height="17px" src="instagram.png" alt="instagram"></a>
+          <a href="#" class="social-link"><img width="17px" height="17px" src="youtube.png" alt="youtube"></a>
+        </div>
+      </div>
+      <div class="footer-coloana"><h4>Servicii</h4><ul>
+        <li><a href="inchiriere.html">Închiriere auto</a></li>
+        <li><a href="vanzare.html">Vânzare auto</a></li>
+        <li><a href="catalog.html">Catalog complet</a></li>
+        <li><a href="#">Șofer privat</a></li>
+      </ul></div>
+      <div class="footer-coloana"><h4>Companie</h4><ul>
+        <li><a href="despre.html">Despre noi</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#">Blog auto</a></li>
+        <li><a href="#">Cariere</a></li>
+      </ul></div>
+      <div class="footer-coloana"><h4>Legal</h4><ul>
+        <li><a href="#">Termeni & Condiții</a></li>
+        <li><a href="#">Politică confidențialitate</a></li>
+        <li><a href="#">GDPR</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 AutoElite SRL. Toate drepturile rezervate.</p>
+      <p>CUI: RO12345678 | Reg. Com: J40/1234/2009</p>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay ascuns" id="modalOverlay">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-inchide" onclick="inchideModal()">✕</button>
+    <div class="modal-continut" id="modalContinut"></div>
+  </div>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const grid = document.getElementById('gridMasiniFeatured');
+  if (grid) grid.innerHTML = vehicule.filter(m => m.featured).map(m => creeazaCardMasina(m)).join('');
+
+  // Hero animate
+  document.querySelectorAll('.hero-eticheta,.hero-titlu,.hero-subtitlu,.hero-butoane,.hero-statistici').forEach((el, i) => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(20px)';
+    el.style.transition = `opacity 0.6s ease ${i*0.1+0.1}s, transform 0.6s ease ${i*0.1+0.1}s`;
+    setTimeout(() => { el.style.opacity='1'; el.style.transform='translateY(0)'; }, 50);
+  });
+});
+</script>
+</body>
+</html>
